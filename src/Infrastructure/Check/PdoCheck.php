@@ -27,7 +27,16 @@ final readonly class PdoCheck implements CheckInterface
 
         try {
             $statement = $this->pdo->query($this->query);
-            $statement?->fetch();
+
+            if ($statement === false) {
+                return CheckResult::failed(
+                    name: $this->name(),
+                    message: 'Database query failed.',
+                    durationMs: $this->durationMs($start),
+                );
+            }
+
+            $statement->fetch();
 
             return CheckResult::ok(
                 name: $this->name(),

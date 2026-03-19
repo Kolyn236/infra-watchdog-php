@@ -1,0 +1,14 @@
+services:
+  php:
+    build:
+      context: .
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    working_dir: /app
+    volumes:
+      - ./:/app:cached
+    tmpfs:
+      - /tmp/composer
+    environment:
+      COMPOSER_HOME: /tmp/composer
+      COMPOSER_CACHE_DIR: /tmp/composer/cache
+    command: ["bash", "-lc", "sleep infinity"]

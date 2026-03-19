@@ -1,0 +1,11 @@
+.git
+.github
+vendor
+var
+coverage
+*.log
+.idea
+.vscode
+**/.DS_Store
+**/.phpunit.cache
+**/.phpunit.result.cache

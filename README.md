@@ -87,3 +87,12 @@ composer install
 composer test
 composer analyse
 ```
+
+### Development (Docker)
+
+```bash
+docker compose up -d --build
+docker compose exec php composer install
+docker compose exec php composer test
+docker compose exec php composer analyse
+```
