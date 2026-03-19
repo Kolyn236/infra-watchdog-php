@@ -9,6 +9,7 @@ use InfraWatchdog\Domain\Result\CheckCollectionResult;
 use InfraWatchdog\Domain\Result\CheckResult;
 use InfraWatchdog\Domain\Result\CheckStatus;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Console\Tester\CommandTester;
 
 final class HealthCheckCommandTest extends TestCase
 {
@@ -22,10 +23,12 @@ final class HealthCheckCommandTest extends TestCase
             runner: fn (): CheckCollectionResult => $results,
             hasFailures: fn (CheckCollectionResult $collection): bool => false,
         );
+        $tester = new CommandTester($command);
 
-        $exitCode = $command->handle();
+        $exitCode = $tester->execute([]);
 
         self::assertSame(0, $exitCode);
+        self::assertStringContainsString('All infrastructure checks passed.', $tester->getDisplay());
     }
 
     public function testCommandFailsWhenThereAreFailedChecks(): void
@@ -39,9 +42,14 @@ final class HealthCheckCommandTest extends TestCase
             runner: fn (): CheckCollectionResult => $results,
             hasFailures: fn (CheckCollectionResult $collection): bool => true,
         );
+        $tester = new CommandTester($command);
 
-        $exitCode = $command->handle();
+        $exitCode = $tester->execute([]);
+        $output = $tester->getDisplay();
 
         self::assertSame(1, $exitCode);
+        self::assertStringContainsString('Infrastructure checks failed.', $output);
+        self::assertStringContainsString('db', $output);
+        self::assertStringContainsString('cache', $output);
     }
 }

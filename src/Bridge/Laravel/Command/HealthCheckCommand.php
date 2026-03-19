@@ -37,7 +37,7 @@ final class HealthCheckCommand extends Command
         $collection = ($this->runner)();
 
         if (($this->hasFailures)($collection)) {
-            $this->components->error('Infrastructure checks failed.');
+            $this->error('Infrastructure checks failed.');
 
             $failedChecks = [];
             foreach ($collection->results as $result) {
@@ -60,7 +60,7 @@ final class HealthCheckCommand extends Command
             return self::FAILURE;
         }
 
-        $this->components->info('All infrastructure checks passed.');
+        $this->info('All infrastructure checks passed.');
 
         return self::SUCCESS;
     }
